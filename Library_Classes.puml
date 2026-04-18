@@ -1,0 +1,39 @@
+@startuml Library_System
+
+class Book {
+- id: int
+- title: String
+- author: String
+- isAvailable: boolean
++ displayInfo()
++ borrow()
++ returnBook()
+}
+
+class Member {
+- id: int
+- name: String
+- email: String
+- borrowedBooks: List
++ borrowBook()
++ returnBook()
++ displayInfo()
+}
+
+class Library {
+- name: String
+- books: List
+- members: List
++ addBook()
++ registerMember()
++ showAvailableBooks()
++ showAllBooks()
++ showAllMembers()
+}
+
+' Relationships
+Library "1" -- "many" Book : contains
+Library "1" -- "many" Member : has
+Member "1" -- "many" Book : borrows
+
+@enduml
